@@ -76,8 +76,8 @@ elapsed_ms=...
 ```
 total=6
 1-2: 3
-2-3: 2
 1-3: 1
+2-3: 2
 strip 0: 2
 strip 1: 3
 strip 2: 1
