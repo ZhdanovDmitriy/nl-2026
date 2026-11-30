@@ -19,5 +19,5 @@ TCP-сервер на `gen_tcp` выдаёт клиенту предложени
 После добавления исходников:
 
 ```bash
-erlc trainer.erl && erl -noshell -s trainer main -s init stop
+erlc trainer.erl && erl -noshell -s trainer main
 ```
