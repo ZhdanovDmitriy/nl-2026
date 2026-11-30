@@ -1,0 +1,10 @@
+*.class
+*.o
+*.obj
+*.exe
+target/
+_build/
+deps/
+nimcache/
+node_modules/
+*.beam
