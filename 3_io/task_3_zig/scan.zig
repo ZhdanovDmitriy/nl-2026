@@ -86,25 +86,25 @@ fn run() !void {
 
     const args = try std.process.argsAlloc(allocator);
     defer std.process.argsFree(allocator, args);
-
-    if (args.len < 3) {
+    const first: usize = if (args.len >= 4 and std.mem.eql(u8, args[1], "scan")) 2 else 1;
+    if (args.len < first + 2) {
         std.debug.print("usage: scan <file> <key>\n", .{});
         return error.InvalidArgs;
     }
 
-    const key = parseKey(args[2]) catch {
+    const key = parseKey(args[first + 1]) catch {
         std.debug.print("error: key must be 0..255 or 0x00..0xFF\n", .{});
         return error.InvalidKey;
     };
 
-    const file = std.fs.cwd().openFile(args[1], .{}) catch |err| {
-        std.debug.print("error: cannot open {s}: {s}\n", .{ args[1], @errorName(err) });
+    const file = std.fs.cwd().openFile(args[first], .{}) catch |err| {
+        std.debug.print("error: cannot open {s}: {s}\n", .{ args[first], @errorName(err) });
         return error.OpenFailed;
     };
     defer file.close();
 
     const data = file.readToEndAlloc(allocator, 64 * 1024 * 1024) catch |err| {
-        std.debug.print("error: cannot read {s}: {s}\n", .{ args[1], @errorName(err) });
+        std.debug.print("error: cannot read {s}: {s}\n", .{ args[first], @errorName(err) });
         return error.ReadFailed;
     };
     defer allocator.free(data);
