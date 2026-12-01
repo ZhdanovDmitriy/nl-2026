@@ -9,7 +9,7 @@ import Text.Read (readMaybe)
 morton :: Int -> Int -> Int -> Int
 morton k x y
   | k <= 0 = 0
-  | otherwise = quadrant + 4 * morton (k - 1) x' y'
+  | otherwise = quadrant * (4 ^ (k - 1)) + morton (k - 1) x' y'
   where
     half = 1 `shiftL` (k - 1)
     qx = if x >= half then 1 else 0
