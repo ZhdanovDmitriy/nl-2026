@@ -6,7 +6,7 @@ function csv_escape(value::AbstractString)
 end
 
 function parse_tap(path)
-    lines = readlines(path)
+    lines = map(String, split(read(path, String), '\n'))
     if !isempty(lines) && startswith(lines[1], "\ufeff")
         lines[1] = replace(lines[1], "\ufeff" => "", count = 1)
     end
