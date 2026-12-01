@@ -198,12 +198,12 @@ main :: proc() {
 			fmt.eprintln("usage: odin run . -- \"<fen>\" or --file <path>")
 			os.exit(1)
 		}
-		data, read_err := os.read_entire_file_from_path(args[2], context.allocator)
+		data, read_err := os.read_entire_file_from_path(args[2], context.temp_allocator)
 		if read_err != nil {
 			fmt.eprintf("error: cannot read %s\n", args[2])
 			os.exit(1)
 		}
-		defer delete(data)
+
 		fen = strings.trim_space(string(data))
 	} else if len(args) >= 2 {
 		fen = args[1]
