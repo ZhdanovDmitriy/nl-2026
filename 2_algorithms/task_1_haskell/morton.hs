@@ -4,6 +4,7 @@ import Data.Bits ((.&.), (.|.), shiftL, shiftR)
 import Data.List (sort)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
+import Text.Read (readMaybe)
 
 morton :: Int -> Int -> Int -> Int
 morton k x y
@@ -29,9 +30,9 @@ main :: IO ()
 main = do
   args <- getArgs
   let k = case args of
-            (a : _) -> case reads a of
-                         [(v, "")] -> v
-                         _ -> -1
+            (a : _) -> case readMaybe a of
+                         Just v -> v
+                         Nothing -> -1
             [] -> 3
   if k < 0 || k > 10
     then do
