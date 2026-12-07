@@ -16,8 +16,10 @@
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-elixir outage_intervals.exs logs/*.log
+```
+env.cmd
+cd /d 1_threads\task_3_elixir
+elixir outage_intervals.exs logs\*.log
 ```
