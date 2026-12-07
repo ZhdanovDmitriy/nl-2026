@@ -16,8 +16,18 @@ UDP-сервер принимает датаграмму с 4 или 5 назв�
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-dmd server.d && ./server
+```
+env.cmd
+cd /d 4_client_server\task_3_d
+dmd server.d
+server
+```
+
+Клиент запускается в другом окне cmd:
+
+```
+cd /d 4_client_server\task_3_d
+powershell -ExecutionPolicy Bypass -File client.ps1
 ```
