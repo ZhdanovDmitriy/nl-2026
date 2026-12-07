@@ -1,0 +1,4 @@
+boiler 20.5
+pump 19.8
+valve 21.2
+sensor 20.1

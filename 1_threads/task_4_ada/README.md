@@ -16,8 +16,16 @@
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-gnatmake main.adb && ./main 2 2 3 measurements.txt
 ```
+env.cmd
+cd /d 1_threads\task_4_ada
+subst X: "%CD%"
+X:
+gnatmake main.adb
+main 2 2 3 measurements.txt
+```
+
+`subst` нужен потому, что gnatmake не работает с кириллицей в пути.
+Снять отображение: `cd /d C:\` и затем `subst X: /d`.
