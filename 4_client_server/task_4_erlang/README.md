@@ -16,8 +16,18 @@ TCP-сервер на `gen_tcp` выдаёт клиенту предложени
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-erlc trainer.erl && erl -noshell -s trainer main
+```
+env.cmd
+cd /d 4_client_server\task_4_erlang
+erlc trainer.erl
+erl -noshell -s trainer main
+```
+
+Клиент запускается в другом окне cmd:
+
+```
+cd /d 4_client_server\task_4_erlang
+powershell -ExecutionPolicy Bypass -File client.ps1
 ```
