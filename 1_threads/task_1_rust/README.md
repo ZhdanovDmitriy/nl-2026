@@ -16,8 +16,10 @@
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-cargo run --release -- input/ output/ "COPY" 4
+```
+env.cmd
+cd /d 1_threads\task_1_rust
+cargo run --release -- input\ output\ "COPY" 4
 ```
