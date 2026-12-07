@@ -16,8 +16,10 @@
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-clojure -M -m grid-boundaries grid.txt 4
+```
+env.cmd
+cd /d 1_threads\task_2_clojure
+java -cp "%CLOJURE_CP%;." clojure.main grid.clj grid.txt 4
 ```
