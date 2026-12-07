@@ -16,8 +16,13 @@ HTTP-сервис на `HttpListener` принимает `GET /frac?a=<int>&b=<i
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
+```
+env.cmd
+cd /d 4_client_server\task_2_fsharp
 dotnet fsi server.fsx
 ```
+
+Проверка в браузере: `http://localhost:5002/` и, например,
+`http://localhost:5002/frac?a=1&b=6`.
