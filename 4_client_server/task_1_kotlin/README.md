@@ -16,8 +16,18 @@ TCP-сервер загружает многоугольник из файла: 
 
 ## Запуск
 
-После добавления исходников:
+Из корня репозитория, в cmd:
 
-```bash
-kotlinc main.kt -include-runtime -d server.jar && java -jar server.jar polygon.txt 5001
+```
+env.cmd
+cd /d 4_client_server\task_1_kotlin
+kotlinc main.kt -include-runtime -d server.jar
+java -jar server.jar polygon.txt 5001
+```
+
+Клиент запускается в другом окне cmd:
+
+```
+cd /d 4_client_server\task_1_kotlin
+powershell -ExecutionPolicy Bypass -File client.ps1
 ```
